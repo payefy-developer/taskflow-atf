@@ -6,9 +6,9 @@ export function BrandLogo({
   showTagline?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex min-w-0 items-center gap-2.5">
       <div
-        className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
           dark ? "bg-teal-500 text-slate-950" : "bg-slate-900 text-white"
         }`}
       >
@@ -33,9 +33,9 @@ export function BrandLogo({
           />
         </svg>
       </div>
-      <div className="leading-none">
+      <div className="min-w-0 leading-none">
         <span
-          className={`block text-[17px] font-bold tracking-tight ${
+          className={`block truncate text-base font-bold tracking-tight sm:text-[17px] ${
             dark ? "text-white" : "text-slate-900"
           }`}
         >
@@ -43,7 +43,7 @@ export function BrandLogo({
         </span>
         {showTagline && (
           <span
-            className={`mt-1 block text-[11px] font-medium ${
+            className={`mt-1 block truncate text-[11px] font-medium ${
               dark ? "text-slate-400" : "text-slate-500"
             }`}
           >
