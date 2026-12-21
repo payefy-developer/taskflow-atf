@@ -90,6 +90,10 @@ export function AuthForm({
         if (data.session) {
           router.push("/lists");
           router.refresh();
+        } else if (data.user && data.user.identities?.length === 0) {
+          setError(
+            "An account with this email already exists. Switch to Log in instead."
+          );
         } else {
           setMessage(
             "Account created. Switch to Log in to access your workspace."
