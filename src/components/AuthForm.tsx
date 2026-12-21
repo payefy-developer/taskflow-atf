@@ -92,7 +92,7 @@ export function AuthForm({
           router.refresh();
         } else {
           setMessage(
-            "Account created. Check your inbox to confirm your email, or sign in if confirmation is disabled."
+            "Account created. Switch to Log in to access your workspace."
           );
         }
       }
