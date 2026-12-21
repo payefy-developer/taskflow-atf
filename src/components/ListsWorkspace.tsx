@@ -187,32 +187,39 @@ export function ListsWorkspace({
 
       {/* Empty State */}
       {lists.length === 0 ? (
-        <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center">
-          <img
-            src="/illustrations/empty-lists.svg"
-            alt="No task lists yet"
-            className="max-h-48 w-full max-w-xs object-contain"
-          />
-          <h2 className="mt-5 text-lg font-bold text-slate-900">
-            No lists yet
-          </h2>
-          <p className="mt-1.5 max-w-sm text-sm text-slate-600">
-            Create your first list above to start adding tasks, tracking open
-            counts, and keeping everything synced.
-          </p>
+        <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-12 lg:text-left">
+          <div className="flex justify-center lg:col-span-5">
+            <img
+              src="/illustrations/empty-lists.svg"
+              alt="No task lists yet"
+              className="max-h-52 w-full max-w-xs object-contain lg:max-h-60"
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-7">
+            <p className="hidden text-xs font-bold uppercase tracking-[0.14em] text-teal-700 lg:block">
+              Get Started
+            </p>
+            <h2 className="mt-1 text-lg font-bold text-slate-900 lg:text-2xl">
+              No lists yet
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 lg:mx-0">
+              Create your first list above to start adding tasks, tracking open
+              counts, and keeping everything synced across your devices.
+            </p>
+          </div>
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {lists.map((list) => {
             const isRenaming = renamingId === list.id;
 
             return (
               <li
                 key={list.id}
-                className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 sm:p-5"
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:shadow-sm sm:p-5"
               >
                 {isRenaming ? (
-                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-2.5">
                     <label htmlFor={`rename-${list.id}`} className="sr-only">
                       Rename list
                     </label>
@@ -232,7 +239,7 @@ export function ListsWorkspace({
                         }
                       }}
                       autoFocus
-                      className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-900"
+                      className="min-w-0 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-900"
                     />
                     <div className="flex items-center gap-2">
                       <button
@@ -255,47 +262,47 @@ export function ListsWorkspace({
                     </div>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-full flex-col justify-between gap-4">
                     <Link
                       href={`/lists/${list.id}`}
-                      className="group flex min-w-0 flex-1 items-center justify-between gap-3"
+                      className="group flex min-w-0 flex-1 items-start justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <h2 className="truncate text-base font-bold text-slate-900 group-hover:text-teal-700">
                           {list.title}
                         </h2>
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                           <span className="rounded-md bg-teal-50 px-2 py-0.5 font-semibold text-teal-800">
                             {list.open_count} open
                           </span>
                           <span>
                             {list.total_count}{" "}
-                            {list.total_count === 1 ? "total item" : "total items"}
+                            {list.total_count === 1 ? "item" : "items"}
                           </span>
                         </div>
                       </div>
                       <ArrowRight
                         size={18}
-                        className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-slate-700"
+                        className="mt-0.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-slate-700"
                       />
                     </Link>
 
-                    <div className="flex shrink-0 items-center gap-1 border-l border-slate-200 pl-2 sm:pl-3">
+                    <div className="flex items-center justify-end gap-1 border-t border-slate-100 pt-2.5">
                       <button
                         type="button"
                         aria-label={`Rename ${list.title}`}
                         onClick={() => startRename(list)}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 touch-manipulation"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 touch-manipulation"
                       >
-                        <PencilSimple size={17} />
+                        <PencilSimple size={16} />
                       </button>
                       <button
                         type="button"
                         aria-label={`Delete ${list.title}`}
                         onClick={() => setDeleteTarget(list)}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 touch-manipulation"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 touch-manipulation"
                       >
-                        <Trash size={17} />
+                        <Trash size={16} />
                       </button>
                     </div>
                   </div>
