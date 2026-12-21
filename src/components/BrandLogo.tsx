@@ -1,11 +1,21 @@
-export function BrandLogo({ showTagline = false }: { showTagline?: boolean }) {
+export function BrandLogo({
+  dark = false,
+  showTagline = false,
+}: {
+  dark?: boolean;
+  showTagline?: boolean;
+}) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 shadow-md shadow-indigo-500/20">
+    <div className="flex items-center gap-2.5">
+      <div
+        className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+          dark ? "bg-teal-500 text-slate-950" : "bg-slate-900 text-white"
+        }`}
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
-          className="h-5 w-5 text-white"
+          className="h-5 w-5"
           aria-hidden="true"
         >
           <path
@@ -23,13 +33,21 @@ export function BrandLogo({ showTagline = false }: { showTagline?: boolean }) {
           />
         </svg>
       </div>
-      <div>
-        <span className="block text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-          Task<span className="text-indigo-600 dark:text-indigo-400">Flow</span>
+      <div className="leading-none">
+        <span
+          className={`block text-[17px] font-bold tracking-tight ${
+            dark ? "text-white" : "text-slate-900"
+          }`}
+        >
+          TaskFlow
         </span>
         {showTagline && (
-          <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-            Organize clearly. Ship daily.
+          <span
+            className={`mt-1 block text-[11px] font-medium ${
+              dark ? "text-slate-400" : "text-slate-500"
+            }`}
+          >
+            Workspace &amp; Task System
           </span>
         )}
       </div>
