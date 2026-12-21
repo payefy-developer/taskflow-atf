@@ -2,14 +2,24 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckSquare, Eye, EyeSlash, SpinnerGap } from "@phosphor-icons/react";
+import {
+  CheckCircle,
+  Eye,
+  EyeSlash,
+  SpinnerGap,
+} from "@phosphor-icons/react";
 import { createClient } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/BrandLogo";
 
-export function AuthForm() {
+export function AuthForm({
+  initialMode = "login",
+}: {
+  initialMode?: "login" | "signup";
+}) {
   const router = useRouter();
   const supabase = createClient();
 
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [mode, setMode] = useState<"login" | "signup">(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -56,7 +66,9 @@ export function AuthForm() {
           router.push("/lists");
           router.refresh();
         } else {
-          setMessage("Account created. Check your email to confirm, or sign in if confirmation is disabled.");
+          setMessage(
+            "Account created. Check your email to confirm, or sign in if confirmation is disabled."
+          );
         }
       }
     } finally {
@@ -65,114 +77,156 @@ export function AuthForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">
-          <CheckSquare size={22} weight="bold" />
+    <div className="grid w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-indigo-500/5 md:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">
+      {/* Left Brand Panel */}
+      <div className="hidden flex-col justify-between bg-gradient-to-br from-indigo-600 via-indigo-700 to-teal-600 p-8 text-white md:flex">
+        <div className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-indigo-100">
+          TASKFLOW ATF
         </div>
         <div>
-          <h1 className="text-lg font-semibold">TaskFlow ATF</h1>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {mode === "login" ? "Sign in to access your lists" : "Create an account to get started"}
+          <h2 className="text-2xl font-bold leading-snug">
+            {mode === "login"
+              ? "Welcome back. Your lists are ready."
+              : "Start organizing in under a minute."}
+          </h2>
+          <p className="mt-3 text-sm text-indigo-100/90">
+            Keep personal goals, study tasks, and project sprints neatly separated
+            and synced across devices.
           </p>
+          <ul className="mt-6 space-y-2.5 text-sm text-white/95">
+            <li className="flex items-center gap-2">
+              <CheckCircle size={18} weight="fill" className="text-teal-300" />
+              Private lists protected by Row Level Security
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle size={18} weight="fill" className="text-teal-300" />
+              Live open-task counters on every list
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle size={18} weight="fill" className="text-teal-300" />
+              Responsive on phone and desktop
+            </li>
+          </ul>
         </div>
+        <p className="text-xs text-indigo-100/80">
+          Built with Next.js, Tailwind CSS &amp; Supabase
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium">
-            Email
-          </label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:focus:border-zinc-200"
-            placeholder="you@example.com"
-          />
-        </div>
+      {/* Right Form Panel */}
+      <div className="p-7 sm:p-9">
+        <BrandLogo showTagline />
 
-        <div>
-          <label htmlFor="password" className="mb-1 block text-sm font-medium">
-            Password
-          </label>
-          <div className="relative">
+        <h1 className="mt-6 text-xl font-bold text-slate-900 dark:text-white">
+          {mode === "login" ? "Sign in to your account" : "Create your account"}
+        </h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          {mode === "login"
+            ? "Enter your credentials to view your lists."
+            : "Sign up free to start creating task lists."}
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label htmlFor="email" className="mb-1 block text-sm font-medium">
+              Email
+            </label>
             <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 pr-10 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:focus:border-zinc-200"
-              placeholder="At least 6 characters"
+              id="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700"
+              placeholder="you@example.com"
             />
-            <button
-              type="button"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
-            >
-              {showPassword ? <EyeSlash size={18} /> : <Eye size={18} />}
-            </button>
           </div>
+
+          <div>
+            <label htmlFor="password" className="mb-1 block text-sm font-medium">
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2.5 pr-10 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700"
+                placeholder="At least 6 characters"
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              >
+                {showPassword ? <EyeSlash size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </div>
+
+          {error && (
+            <p
+              role="alert"
+              className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-600 dark:text-red-400"
+            >
+              {error}
+            </p>
+          )}
+
+          {message && (
+            <p className="rounded-xl bg-teal-500/10 px-3.5 py-2.5 text-xs font-medium text-teal-700 dark:text-teal-300">
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:opacity-95 disabled:opacity-60"
+          >
+            {loading && <SpinnerGap size={16} className="animate-spin" />}
+            {mode === "login" ? "Sign in" : "Create account"}
+          </button>
+        </form>
+
+        <div className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+          {mode === "login" ? (
+            <>
+              Need an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("signup");
+                  setError(null);
+                  setMessage(null);
+                }}
+                className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Sign up
+              </button>
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("login");
+                  setError(null);
+                  setMessage(null);
+                }}
+                className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Sign in
+              </button>
+            </>
+          )}
         </div>
-
-        {error && (
-          <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
-
-        {message && (
-          <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
-            {message}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-60 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-        >
-          {loading && <SpinnerGap size={16} className="animate-spin" />}
-          {mode === "login" ? "Sign in" : "Create account"}
-        </button>
-      </form>
-
-      <div className="mt-5 text-center text-xs text-zinc-500 dark:text-zinc-400">
-        {mode === "login" ? (
-          <>
-            Need an account?{" "}
-            <button
-              type="button"
-              onClick={() => {
-                setMode("signup");
-                setError(null);
-                setMessage(null);
-              }}
-              className="font-medium text-zinc-900 underline dark:text-zinc-100"
-            >
-              Sign up
-            </button>
-          </>
-        ) : (
-          <>
-            Already have an account?{" "}
-            <button
-              type="button"
-              onClick={() => {
-                setMode("login");
-                setError(null);
-                setMessage(null);
-              }}
-              className="font-medium text-zinc-900 underline dark:text-zinc-100"
-            >
-              Sign in
-            </button>
-          </>
-        )}
       </div>
     </div>
   );
