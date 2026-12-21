@@ -24,15 +24,18 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen overflow-x-hidden bg-white text-slate-900">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="shrink-0">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
+          <Link href="/" className="min-w-0 shrink-0">
             <BrandLogo />
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex"
+          >
             <a href="#features" className="transition hover:text-slate-900">
               Features
             </a>
@@ -44,16 +47,16 @@ export default async function HomePage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/login"
-              className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 sm:px-4 sm:text-sm"
             >
               Log in
             </Link>
             <Link
               href="/login?mode=signup"
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+              className="whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:px-4 sm:text-sm"
             >
               Get started
             </Link>
@@ -63,71 +66,83 @@ export default async function HomePage() {
 
       {/* Hero Section */}
       <section className="border-b border-slate-200 bg-slate-50/70">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-24">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-700 sm:text-xs">
               Task Management Platform
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.1]">
+            <h1 className="mt-2.5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.1]">
               Structured task lists built for clarity and reliable execution.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
               TaskFlow gives individuals and teams a disciplined workspace to
               organize lists, track open deliverables, and keep every task
               synced across devices—backed by strict database-level access
               control.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/login?mode=signup"
-                className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 sm:w-auto sm:px-6"
               >
                 Create free account
                 <ArrowRight size={16} weight="bold" />
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 sm:w-auto sm:px-6"
               >
                 Sign in to workspace
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle size={15} weight="fill" className="text-teal-600" />
-                Zero client-side only storage
+            <div className="mt-7 grid grid-cols-1 gap-2.5 text-xs font-medium text-slate-600 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+              <span className="flex min-w-0 items-center gap-2">
+                <CheckCircle
+                  size={16}
+                  weight="fill"
+                  className="shrink-0 text-teal-600"
+                />
+                <span>Zero client-side only storage</span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle size={15} weight="fill" className="text-teal-600" />
-                Row-level data isolation
+              <span className="flex min-w-0 items-center gap-2">
+                <CheckCircle
+                  size={16}
+                  weight="fill"
+                  className="shrink-0 text-teal-600"
+                />
+                <span>Row-level data isolation</span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle size={15} weight="fill" className="text-teal-600" />
-                Desktop &amp; mobile ready
+              <span className="flex min-w-0 items-center gap-2">
+                <CheckCircle
+                  size={16}
+                  weight="fill"
+                  className="shrink-0 text-teal-600"
+                />
+                <span>Desktop &amp; mobile ready</span>
               </span>
             </div>
           </div>
 
           {/* Real SVG Illustration Container */}
-          <div className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex min-w-0 items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5">
             <img
               src="/illustrations/tasks-hero.svg"
               alt="Organizing and completing task lists in TaskFlow"
-              className="h-auto w-full max-w-md object-contain"
+              className="max-h-64 w-full object-contain sm:max-h-80 lg:max-h-none"
             />
           </div>
         </div>
       </section>
 
       {/* Core Capabilities */}
-      <section id="features" className="mx-auto max-w-6xl px-6 py-20">
+      <section id="features" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-700 sm:text-xs">
             Capabilities
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Everything required to run your daily workflow without clutter.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -137,8 +152,8 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
+          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
               <ListChecks size={22} weight="bold" />
             </div>
@@ -152,7 +167,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
               <DeviceMobile size={22} weight="bold" />
             </div>
@@ -166,7 +181,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
               <ShieldCheck size={22} weight="bold" />
             </div>
@@ -185,20 +200,20 @@ export default async function HomePage() {
       {/* How It Works */}
       <section
         id="workflow"
-        className="border-y border-slate-200 bg-slate-50/70 py-20"
+        className="border-y border-slate-200 bg-slate-50/70 py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-700 sm:text-xs">
               How It Works
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               From sign-up to completed tasks in three steps.
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            <div>
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-12 md:grid-cols-3 md:gap-8">
+            <div className="min-w-0 rounded-xl border border-slate-200/80 bg-white p-5 md:border-0 md:bg-transparent md:p-0">
               <span className="text-xs font-bold text-teal-700">STEP 01</span>
               <h3 className="mt-2 text-lg font-bold text-slate-900">
                 Create your account
@@ -209,7 +224,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div>
+            <div className="min-w-0 rounded-xl border border-slate-200/80 bg-white p-5 md:border-0 md:bg-transparent md:p-0">
               <span className="text-xs font-bold text-teal-700">STEP 02</span>
               <h3 className="mt-2 text-lg font-bold text-slate-900">
                 Build focused lists
@@ -220,7 +235,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div>
+            <div className="min-w-0 rounded-xl border border-slate-200/80 bg-white p-5 md:border-0 md:bg-transparent md:p-0">
               <span className="text-xs font-bold text-teal-700">STEP 03</span>
               <h3 className="mt-2 text-lg font-bold text-slate-900">
                 Track &amp; complete items
@@ -235,13 +250,13 @@ export default async function HomePage() {
       </section>
 
       {/* Security & Architecture Strip */}
-      <section id="security" className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid gap-10 rounded-2xl border border-slate-800 bg-slate-900 p-8 text-white md:grid-cols-2 md:p-12">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-400">
+      <section id="security" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-12">
+          <div className="min-w-0 lg:col-span-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-400 sm:text-xs">
               Security &amp; Infrastructure
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
               Built with production-grade security practices from day one.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
@@ -251,33 +266,33 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:col-span-7">
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-800/50 p-4">
               <LockKey size={20} className="text-teal-400" />
               <h3 className="mt-2 text-sm font-semibold">Protected Routes</h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
                 Signed-out visitors are automatically redirected to log in.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-4">
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-800/50 p-4">
               <Database size={20} className="text-teal-400" />
               <h3 className="mt-2 text-sm font-semibold">Postgres RLS</h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
                 Every query is scoped to the authenticated user ID at the DB
                 layer.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-4">
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-800/50 p-4">
               <ShieldCheck size={20} className="text-teal-400" />
               <h3 className="mt-2 text-sm font-semibold">Hashed Passwords</h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
                 Passwords are never stored in plain text or exposed to clients.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-4">
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-800/50 p-4">
               <Clock size={20} className="text-teal-400" />
               <h3 className="mt-2 text-sm font-semibold">Always Available</h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
                 Deployed globally on Vercel over HTTPS with zero local setup.
               </p>
             </div>
@@ -287,8 +302,8 @@ export default async function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-slate-50">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between">
-          <div>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-12 md:items-start">
+          <div className="min-w-0 md:col-span-6">
             <BrandLogo showTagline />
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-500">
               A secure, full-stack task management web app built with Next.js,
@@ -296,7 +311,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-8 text-sm text-slate-600">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-slate-600 sm:flex sm:flex-wrap sm:gap-x-8 md:col-span-6 md:justify-end">
             <a href="#features" className="hover:text-slate-900">
               Features
             </a>
@@ -315,7 +330,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="border-t border-slate-200">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 text-xs text-slate-500">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <span>&copy; {new Date().getFullYear()} TaskFlow ATF</span>
             <span>ATF Warm-Up Exercise</span>
           </div>
