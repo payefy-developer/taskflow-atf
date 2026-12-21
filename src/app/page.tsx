@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { createClient } from "@/lib/supabase/server";
 import { BrandLogo } from "@/components/BrandLogo";
+import { MobileNavDrawer } from "@/components/MobileNavDrawer";
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -50,16 +51,17 @@ export default async function HomePage() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/login"
-              className="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 sm:px-4 sm:text-sm"
+              className="hidden whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 sm:inline-flex"
             >
               Log in
             </Link>
             <Link
               href="/login?mode=signup"
-              className="whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:px-4 sm:text-sm"
+              className="hidden whitespace-nowrap rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 sm:inline-flex"
             >
               Get started
             </Link>
+            <MobileNavDrawer />
           </div>
         </div>
       </header>
@@ -137,7 +139,10 @@ export default async function HomePage() {
       </section>
 
       {/* Core Capabilities */}
-      <section id="features" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <section
+        id="features"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
+      >
         <div className="max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-700 sm:text-xs">
             Capabilities
@@ -250,7 +255,10 @@ export default async function HomePage() {
       </section>
 
       {/* Security & Architecture Strip */}
-      <section id="security" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <section
+        id="security"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
+      >
         <div className="grid grid-cols-1 gap-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-12">
           <div className="min-w-0 lg:col-span-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-400 sm:text-xs">
