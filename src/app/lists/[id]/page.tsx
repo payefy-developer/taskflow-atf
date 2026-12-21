@@ -47,7 +47,7 @@ export default async function ListDetailPage({
   return (
     <div className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
           <Link href="/lists" className="min-w-0 shrink-0">
             <BrandLogo />
           </Link>
@@ -55,7 +55,7 @@ export default async function ListDetailPage({
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-6">
           <Link
             href="/lists"
