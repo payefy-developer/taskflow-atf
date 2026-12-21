@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Trash, CheckCircle, Circle } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { createClient } from "@/lib/supabase/server";
+import { BrandLogo } from "@/components/BrandLogo";
+import { SignOutButton } from "@/components/SignOutButton";
+import {
+  ListDetailWorkspace,
+  type WorkspaceItem,
+} from "@/components/ListDetailWorkspace";
 
 export default async function ListDetailPage({
   params,
@@ -28,123 +34,56 @@ export default async function ListDetailPage({
     notFound();
   }
 
-  const { data: items } = await supabase
+  const { data: rawItems, error } = await supabase
     .from("items")
-    .select("id, body, is_done, due_date, position")
+    .select("id, list_id, user_id, body, is_done, due_date, position, created_at")
     .eq("list_id", id)
     .order("is_done", { ascending: true })
-    .order("position", { ascending: true });
+    .order("position", { ascending: true })
+    .order("created_at", { ascending: false });
 
-  async function addItem(formData: FormData) {
-    "use server";
-    const body = String(formData.get("body") ?? "").trim();
-    if (!body) return;
-
-    const sb = await createClient();
-    const {
-      data: { user: currentUser },
-    } = await sb.auth.getUser();
-    if (!currentUser) return;
-
-    await sb.from("items").insert({
-      list_id: id,
-      user_id: currentUser.id,
-      body,
-    });
-    redirect(`/lists/${id}`);
-  }
-
-  async function toggleItem(formData: FormData) {
-    "use server";
-    const itemId = String(formData.get("itemId") ?? "");
-    const nextDone = String(formData.get("nextDone") ?? "false") === "true";
-    if (!itemId) return;
-
-    const sb = await createClient();
-    await sb.from("items").update({ is_done: nextDone }).eq("id", itemId);
-    redirect(`/lists/${id}`);
-  }
-
-  async function deleteItem(formData: FormData) {
-    "use server";
-    const itemId = String(formData.get("itemId") ?? "");
-    if (!itemId) return;
-
-    const sb = await createClient();
-    await sb.from("items").delete().eq("id", itemId);
-    redirect(`/lists/${id}`);
-  }
+  const initialItems: WorkspaceItem[] = (rawItems ?? []) as WorkspaceItem[];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <div className="mb-6">
-        <Link
-          href="/lists"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
-        >
-          <ArrowLeft size={16} />
-          Back to lists
-        </Link>
-        <h1 className="mt-2 text-2xl font-semibold">{list.title}</h1>
-      </div>
+    <div className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
+          <Link href="/lists" className="min-w-0 shrink-0">
+            <BrandLogo />
+          </Link>
+          <SignOutButton />
+        </div>
+      </header>
 
-      <form action={addItem} className="mb-6 flex gap-2">
-        <input
-          type="text"
-          name="body"
-          required
-          maxLength={500}
-          placeholder="Add a task..."
-          className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900"
-        />
-        <button
-          type="submit"
-          className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900"
-        >
-          Add
-        </button>
-      </form>
-
-      <ul className="space-y-2">
-        {(items ?? []).map((item) => (
-          <li
-            key={item.id}
-            className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900"
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mb-6">
+          <Link
+            href="/lists"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
           >
-            <form action={toggleItem} className="flex flex-1 items-center gap-3">
-              <input type="hidden" name="itemId" value={item.id} />
-              <input type="hidden" name="nextDone" value={String(!item.is_done)} />
-              <button type="submit" aria-label="Toggle task status" className="text-zinc-600 dark:text-zinc-300">
-                {item.is_done ? (
-                  <CheckCircle size={20} weight="fill" className="text-emerald-600" />
-                ) : (
-                  <Circle size={20} />
-                )}
-              </button>
-              <span
-                className={
-                  item.is_done
-                    ? "text-sm text-zinc-400 line-through"
-                    : "text-sm"
-                }
-              >
-                {item.body}
-              </span>
-            </form>
+            <ArrowLeft size={16} weight="bold" />
+            <span>Back to lists</span>
+          </Link>
+          <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            {list.title}
+          </h1>
+        </div>
 
-            <form action={deleteItem}>
-              <input type="hidden" name="itemId" value={item.id} />
-              <button
-                type="submit"
-                aria-label="Delete task"
-                className="rounded p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-red-600 dark:hover:bg-zinc-800"
-              >
-                <Trash size={16} />
-              </button>
-            </form>
-          </li>
-        ))}
-      </ul>
-    </main>
+        {error ? (
+          <div
+            role="alert"
+            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            Failed to load tasks: {error.message}
+          </div>
+        ) : (
+          <ListDetailWorkspace
+            listId={list.id}
+            userId={user.id}
+            initialItems={initialItems}
+          />
+        )}
+      </main>
+    </div>
   );
 }
