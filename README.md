@@ -8,7 +8,7 @@ Full-stack to-do list web application built with **Next.js (App Router)**, **Typ
 ## Test Account (For Reviewers)
 - **Email:** `loverobotsmachines@gmail.com`
 - **Password:** `UDf2HAvpPxix7hv`
-- **Seeded state:** Disposable QA account—ensure at least one list has both open and completed tasks before submitting. (Rotate or remove after judging if you reuse the project.)
+- **Seeded state:** Disposable QA account—ensure at least one list has both open and completed tasks before submitting. 
 
 ## What Was Built
 - **Authentication & Session Persistence:** Email/password sign-up, login, logout, persistent sessions across refreshes, middleware route protection for `/lists` and `/lists/[id]`, and inline validation/auth errors (including duplicate-account detection).
